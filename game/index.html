@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stone &amp; Sweep — Curling</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="title-block">
+      <h1>Stone &amp; Sweep</h1>
+      <p id="subtitle">Curling · You vs the Rival · 4 ends, 6 stones each</p>
+    </div>
+    <table id="scoreboard" aria-label="Scoreboard"></table>
+    <div id="top-buttons">
+      <label>Difficulty
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="normal" selected>Normal</option>
+          <option value="hard">Hard</option>
+        </select>
+      </label>
+      <button id="camera-btn" type="button">Camera: Full sheet</button>
+      <button id="sound-btn" type="button">Sound: On</button>
+      <button id="pause-btn" type="button">Pause (P)</button>
+      <button id="restart-btn" type="button">Restart (R)</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <canvas id="ice" width="1280" height="560"></canvas>
+
+    <section id="menu-overlay" class="overlay">
+      <div class="panel">
+        <h2>Stone &amp; Sweep</h2>
+        <p class="tagline">Out-draw, out-hit and out-sweep the Rival over 4 ends.
+           Closest stone to the button scores — and the hammer throws last.</p>
+        <div class="howto">
+          <div><strong>Aim</strong><span>Mouse or ← → set the line</span></div>
+          <div><strong>Weight</strong><span>Mouse wheel or W / S</span></div>
+          <div><strong>Curl</strong><span>Q / E bend the stone left or right</span></div>
+          <div><strong>Throw</strong><span>Space, then hold Space to sweep</span></div>
+        </div>
+        <p class="rules">Sweeping warms the ice: your stone runs straighter and farther.
+           Stones stopping short of the hog line come off. Scoring team throws
+           first next end, so the hammer changes hands.</p>
+        <label class="menu-diff">Difficulty
+          <select id="menu-difficulty">
+            <option value="easy">Easy</option>
+            <option value="normal" selected>Normal</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <button id="start-btn" type="button">Start match</button>
+      </div>
+    </section>
+
+    <section id="pause-overlay" class="overlay hidden">
+      <div class="panel small">
+        <h2>Paused</h2>
+        <p class="tagline">The ice waits for no one. Well — except now.</p>
+        <button id="resume-btn" type="button">Resume (P)</button>
+        <button id="pause-restart-btn" type="button">Restart match</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="controls">
+    <div id="turn-block">
+      <div id="turn-label">Welcome to Sheet 1</div>
+      <div id="stones-left"></div>
+      <div id="message"></div>
+    </div>
+    <div id="aim-block">
+      <div id="curl-row" role="group" aria-label="Curl">
+        <span>Curl</span>
+        <button type="button" data-curl="-1">← Left (Q)</button>
+        <button type="button" data-curl="0">Straight</button>
+        <button type="button" data-curl="1">Right (E) →</button>
+      </div>
+      <div id="power-row">
+        <span id="power-value">Weight 48%</span>
+        <div id="power-track">
+          <div id="power-fill"></div>
+          <span class="tick" id="tick-guard"><i>Guard</i></span>
+          <span class="tick" id="tick-draw"><i>Draw</i></span>
+          <span class="tick" id="tick-takeout"><i>Takeout</i></span>
+        </div>
+      </div>
+    </div>
+    <div id="action-block">
+      <button id="throw-btn" type="button">Throw stone (Space)</button>
+      <button id="sweep-btn" type="button">Hold to SWEEP</button>
+    </div>
+  </footer>
+</div>
+
+<script src="src/config.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/render.js"></script>
+<script src="src/input.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
