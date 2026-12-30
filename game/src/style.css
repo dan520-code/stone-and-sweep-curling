@@ -1,0 +1,197 @@
+/* Stone & Sweep page layout: scoreboard header, ice stage, control footer. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  background: #0a1830;
+  color: #eef4fb;
+  min-height: 100vh;
+}
+#app {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- header: title, scoreboard, buttons ---------- */
+#topbar {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+#title-block h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+}
+#subtitle { margin: 2px 0 0; font-size: 13.5px; color: #a9c4e2; }
+#scoreboard {
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 16px;
+  text-align: center;
+}
+#scoreboard th, #scoreboard td { padding: 4px 13px; }
+#scoreboard th { background: rgba(255, 255, 255, 0.12); font-size: 13px; color: #cfe2f5; }
+#scoreboard th.now, #scoreboard td.now { background: rgba(255, 217, 77, 0.28); }
+#scoreboard td.team-player { color: #ff9a8a; font-weight: 700; text-align: left; }
+#scoreboard td.team-ai { color: #ffd94d; font-weight: 700; text-align: left; }
+#scoreboard td.total { font-weight: 800; font-size: 19px; color: #ffffff; }
+#top-buttons {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: #cfe2f5;
+}
+button, select {
+  font: inherit;
+  font-size: 14px;
+  color: #eef4fb;
+  background: #17365e;
+  border: 1px solid #3d6596;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+button:hover:not(:disabled), select:hover { background: #1f4474; }
+button:disabled { opacity: 0.45; cursor: default; }
+
+/* ---------- stage: canvas + overlays ---------- */
+#stage { position: relative; }
+#ice {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1280 / 560;
+  border-radius: 14px;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+  touch-action: none;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 18, 36, 0.45);
+  border-radius: 14px;
+}
+.overlay.hidden { display: none; }
+.panel {
+  max-width: 620px;
+  width: calc(100% - 48px);
+  background: rgba(10, 28, 52, 0.96);
+  border: 2px solid #ffd94d;
+  border-radius: 18px;
+  padding: 22px 30px 24px;
+  text-align: center;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
+}
+.panel.small { max-width: 380px; }
+.panel h2 { margin: 0 0 6px; font-size: 38px; color: #ffffff; }
+.tagline { margin: 0 0 14px; color: #cfe2f5; line-height: 1.45; }
+.howto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 13px;
+  text-align: left;
+}
+.howto div {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.howto strong { display: block; color: #ffd94d; font-size: 15px; }
+.howto span { font-size: 13.5px; color: #e6eff9; }
+.rules { font-size: 13.5px; color: #a9c4e2; line-height: 1.5; margin: 0 0 16px; }
+.menu-diff { display: inline-block; margin-right: 12px; color: #cfe2f5; }
+#start-btn, #resume-btn {
+  background: #d92b2b;
+  border-color: #ff7a6b;
+  font-size: 18px;
+  font-weight: 800;
+  padding: 11px 30px;
+  border-radius: 11px;
+}
+#start-btn:hover, #resume-btn:hover { background: #ef3a3a; }
+#pause-restart-btn { margin-left: 10px; padding: 11px 18px; }
+
+/* ---------- footer controls ---------- */
+#controls {
+  display: flex;
+  gap: 26px;
+  align-items: stretch;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 12px 18px 14px;
+}
+#turn-block { flex: 1 1 300px; min-width: 260px; }
+#turn-label { font-size: 18px; font-weight: 800; color: #ffffff; }
+#stones-left { font-size: 14px; color: #cfe2f5; margin-top: 3px; }
+.dot {
+  display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+  vertical-align: -1px; border: 2px solid #c3ccd4;
+}
+.dot-player { background: #d92b2b; }
+.dot-ai { background: #f2b705; }
+#message { font-size: 14px; color: #a9c4e2; margin-top: 5px; line-height: 1.4; }
+
+#aim-block { flex: 1 1 380px; min-width: 320px; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+#curl-row { display: flex; align-items: center; gap: 8px; font-weight: 700; color: #cfe2f5; }
+#curl-row button.active { background: #ffd94d; color: #3a2800; border-color: #ffb400; font-weight: 800; }
+#power-row { display: flex; align-items: center; gap: 12px; }
+#power-value { font-weight: 800; white-space: nowrap; min-width: 92px; }
+#power-track {
+  position: relative;
+  flex: 1;
+  height: 20px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #2e7d4f 0%, #7fb069 38%, #f2b705 62%, #d92b2b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  margin-bottom: 16px;
+}
+#power-fill {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 48%;
+  border-radius: 10px 0 0 10px;
+  background: rgba(255, 255, 255, 0.38);
+  border-right: 4px solid #ffffff;
+}
+.tick { position: absolute; top: -3px; width: 2px; height: 26px; background: #ffffff; }
+.tick i {
+  position: absolute; top: 27px; left: 50%; transform: translateX(-50%);
+  font-style: normal; font-size: 11.5px; font-weight: 700; color: #cfe2f5; white-space: nowrap;
+}
+
+#action-block { display: flex; flex-direction: column; gap: 9px; justify-content: center; }
+#throw-btn {
+  background: #d92b2b; border-color: #ff7a6b;
+  font-size: 17px; font-weight: 800; padding: 12px 22px; border-radius: 11px;
+}
+#throw-btn:hover:not(:disabled) { background: #ef3a3a; }
+#sweep-btn {
+  background: #123a63; border-color: #ffd94d; color: #ffd94d;
+  font-size: 16px; font-weight: 800; padding: 11px 22px; border-radius: 11px;
+  user-select: none; -webkit-user-select: none;
+}
+#sweep-btn:active { background: #ffd94d; color: #3a2800; }
+
+@media (max-width: 900px) {
+  #title-block h1 { font-size: 24px; }
+  .howto { grid-template-columns: 1fr; }
+  .panel h2 { font-size: 30px; }
+}
