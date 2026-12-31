@@ -405,7 +405,10 @@
   }
   requestAnimationFrame(frame);
 
-  // ---------- staged scenes for screenshots (?shot=cover|sweep|scoring|menu) ----------
+  // ---------- staged scenes for screenshots (?shot=cover|aiming|scoring|menu) ----------
+  // Each scene is a real game state rendered by the game's own code:
+  // cover = a swept draw mid-flight in a crowded end, aiming = the full
+  // curl arc and predicted stop, scoring = counting stones ringed gold.
   function placeStone(team, x, y, handle) {
     var s = SS.makeStone(team, x, y);
     s.handle = handle;
@@ -438,17 +441,20 @@
       refreshUI();
       return;
     }
-    st.end = 2; st.hammer = 'player';
-    st.endScores = { player: [2], ai: [1] };
-    st.totals = { player: 2, ai: 1 };
-    st.thrown = { player: 4, ai: 4 };
-    // A live end: guards up, both teams in the house, shot stone contested.
+    st.end = 3; st.hammer = 'player';
+    st.endScores = { player: [2, 0], ai: [1, 2] };
+    st.totals = { player: 2, ai: 3 };
+    st.thrown = { player: 5, ai: 5 };
+    // A crowded live end: centre and corner guards up, both teams packed
+    // into the house, shot stone contested on the button.
     placeStone('player', S.houseX - 196, S.centerY - 6, 0.4);   // centre guard
     placeStone('ai', S.houseX - 150, S.centerY + 92, 2.4);      // corner guard
     placeStone('player', S.houseX - 14, S.centerY - 30, 1.1);   // in the 4-foot
     placeStone('ai', S.houseX + 38, S.centerY + 24, 2.9);       // counting second
     placeStone('ai', S.houseX - 72, S.centerY + 66, 0.2);
     placeStone('player', S.houseX + 86, S.centerY - 58, 1.8);
+    placeStone('ai', S.houseX - 108, S.centerY - 84, 1.4);      // top of the 12-foot
+    placeStone('player', S.houseX + 58, S.centerY + 88, 2.2);   // back of the house
     if (name === 'scoring') {
       // Rearrange into a finished end where red truly counts two.
       st.stones = [];
@@ -459,23 +465,32 @@
       placeStone('ai', S.houseX + 62, S.centerY - 34, 2.9);
       placeStone('ai', S.houseX - 72, S.centerY + 66, 0.2);
       st.phase = 'scoring';
+      st.end = 3;
       st.thrown = { player: 6, ai: 6 };
-      st.endScores = { player: [2, 2], ai: [1, 0] };
-      st.totals = { player: 4, ai: 1 };
+      st.endScores = { player: [2, 0, 2], ai: [1, 2, 0] };
+      st.totals = { player: 4, ai: 3 };
       st.hammer = 'ai';
       st.banner = 'YOU SCORE 2!';
       var result = SS.scoreEnd(st.stones);
       st.counting = result.counting;
       setMessage('Counting stones are ringed in gold. Hammer passes to the rival.');
+    } else if (name === 'aiming') {
+      // Aiming: full curl arc, predicted stop on the button, shot named.
+      st.phase = 'aiming';
+      st.turnTeam = 'player';
+      resetAim();
+      st.aim.angle = -3.1; // start wide, let the late curl bend it home
+      setMessage('Draw to the button: the arc bends late — sweep to hold the line.');
     } else {
-      // cover / sweep: your stone sliding in, brushes working, trail behind.
+      // cover: your last stone sliding in, both sweepers working hard,
+      // the polished brush trail curving behind it toward the house.
       st.phase = 'moving';
       st.turnTeam = 'player';
-      var stone = placeStone('player', name === 'sweep' ? 860 : 700, S.centerY + 44, 0.9);
-      stone.vx = 215; stone.vy = -26; stone.spin = 1; stone.delivered = true;
+      var stone = placeStone('player', 712, S.centerY + 40, 0.9);
+      stone.vx = 228; stone.vy = -30; stone.spin = 1; stone.delivered = true;
       st.delivered = stone;
       st.sweeping = true;
-      st.brushTrail = brushTrailCurve(330, S.centerY - 66, stone.x + 30, stone.y - 4, 42);
+      st.brushTrail = brushTrailCurve(320, S.centerY - 72, stone.x + 32, stone.y - 6, 46);
       setMessage('Sweeping! The brushes warm the ice — straighter and farther.');
     }
     refreshUI();

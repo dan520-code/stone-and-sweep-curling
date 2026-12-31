@@ -31,7 +31,7 @@
   SS.PHYS = {
     friction: 104,        // px/s^2 on unswept ice
     sweepFriction: 0.82,  // friction multiplier while sweeping
-    curlK: 4200,          // sideways accel = spin * curlK / (speed + 70)
+    curlK: 5800,          // sideways accel = spin * curlK / (speed + 70)
     sweepCurl: 0.42,      // curl multiplier while sweeping
     restitution: 0.92,    // stone-on-stone bounciness
     stopSpeed: 5,         // below this a stone is at rest

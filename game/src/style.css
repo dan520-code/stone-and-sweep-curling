@@ -3,17 +3,17 @@
 html, body { margin: 0; padding: 0; }
 body {
   font-family: system-ui, "Segoe UI", Roboto, sans-serif;
-  background: #0a1830;
+  background: radial-gradient(1200px 600px at 50% -10%, #1d4176 0%, #0a1830 55%, #060f20 100%);
   color: #eef4fb;
   min-height: 100vh;
 }
 #app {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 10px 14px 12px;
+  padding: 8px 14px 10px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 /* ---------- header: title, scoreboard, buttons ---------- */
@@ -25,7 +25,7 @@ body {
 }
 #title-block h1 {
   margin: 0;
-  font-size: 30px;
+  font-size: 30px; text-shadow: 0 2px 14px rgba(90,160,255,.45);
   letter-spacing: 0.4px;
   color: #ffffff;
 }
@@ -36,8 +36,9 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 10px;
   overflow: hidden;
-  font-size: 16px;
+  font-size: 17px;
   text-align: center;
+  box-shadow: 0 6px 22px rgba(0,0,0,.4);
 }
 #scoreboard th, #scoreboard td { padding: 4px 13px; }
 #scoreboard th { background: rgba(255, 255, 255, 0.12); font-size: 13px; color: #cfe2f5; }
@@ -92,6 +93,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   width: calc(100% - 48px);
   background: rgba(10, 28, 52, 0.96);
   border: 2px solid #ffd94d;
+  background-image: radial-gradient(420px 200px at 50% 0%, rgba(255,217,77,.16), rgba(255,217,77,0) 70%);
   border-radius: 18px;
   padding: 22px 30px 24px;
   text-align: center;
@@ -193,5 +195,5 @@ button:disabled { opacity: 0.45; cursor: default; }
 @media (max-width: 900px) {
   #title-block h1 { font-size: 24px; }
   .howto { grid-template-columns: 1fr; }
-  .panel h2 { font-size: 30px; }
+  .panel h2 { font-size: 30px; text-shadow: 0 2px 14px rgba(90,160,255,.45); }
 }
